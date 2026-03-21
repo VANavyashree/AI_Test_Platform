@@ -1,0 +1,7 @@
+selenium
+pytest
+pandas
+streamlit
+plotly
+webdriver-manager
+playwright
