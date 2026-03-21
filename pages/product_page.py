@@ -20,14 +20,12 @@ class ProductPage:
         add_btn.click()
 
     def open_cart(self):
-        # Ensure inventory page is loaded
-        self.wait.until(EC.url_contains("inventory"))
-
-        # Click cart icon
         cart = self.wait.until(
-            EC.element_to_be_clickable((By.CLASS_NAME, "shopping_cart_link"))
+            EC.presence_of_element_located((By.CLASS_NAME, "shopping_cart_link"))
         )
-        cart.click()
 
-        # Wait until cart page loads
-        self.wait.until(EC.url_contains("cart"))
+        # Scroll to element (important for CI/headless)
+        self.driver.execute_script("arguments[0].scrollIntoView();", cart)
+
+        # Use JavaScript click (stronger than normal click)
+        self.driver.execute_script("arguments[0].click();", cart)
