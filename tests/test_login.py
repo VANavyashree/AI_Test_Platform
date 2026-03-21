@@ -5,7 +5,7 @@ from utils.logger import log_result
 def test_login():
 
     start = time.time()
-
+    driver = None
     try:
         driver = get_driver()
 
@@ -24,6 +24,7 @@ def test_login():
         raise e
 
     finally:
-        duration = time.time() - start
-        log_result("test_login", status, duration)
+    duration = time.time() - start
+    log_result("test_login", status, duration)
+    if driver:
         driver.quit()

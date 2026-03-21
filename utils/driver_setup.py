@@ -1,15 +1,18 @@
 from selenium import webdriver
-from selenium.webdriver.edge.service import Service
-from selenium.webdriver.edge.options import Options
-
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.options import Options
+from webdriver_manager.chrome import ChromeDriverManager
 
 def get_driver():
 
-    edge_options = Options()
-    edge_options.add_argument("--start-maximized")
+    chrome_options = Options()
+    chrome_options.add_argument("--headless")   # important for CI
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
 
-    service = Service("msedgedriver.exe")  # LOCAL DRIVER FILE
-
-    driver = webdriver.Edge(service=service, options=edge_options)
+    driver = webdriver.Chrome(
+        service=Service(ChromeDriverManager().install()),
+        options=chrome_options
+    )
 
     return driver
