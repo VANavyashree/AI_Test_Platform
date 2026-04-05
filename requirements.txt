@@ -4,4 +4,10 @@ pandas
 streamlit
 plotly
 webdriver-manager
+playwrightselenium
+pytest
+pandas
+streamlit
+plotly
+webdriver-manager
 playwright
